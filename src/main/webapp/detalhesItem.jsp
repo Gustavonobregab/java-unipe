@@ -11,17 +11,17 @@
 <body>
     <div class="container">
         <header>
-            <h1>Detalhes do Item</h1>
+            <h1>👁️ Detalhes do Item</h1>
         </header>
         
         <nav class="menu">
-            <a href="${pageContext.request.contextPath}/" class="btn btn-secondary">Início</a>
-            <a href="${pageContext.request.contextPath}/listar" class="btn btn-primary">Listar Itens</a>
+            <a href="${pageContext.request.contextPath}/" class="btn btn-secondary">🏠 Início</a>
+            <a href="${pageContext.request.contextPath}/listar" class="btn btn-primary">📋 Listar Itens</a>
         </nav>
         
         <main class="content">
             <c:if test="${not empty erro}">
-                <div class="alert alert-error">${erro}</div>
+                <div class="alert alert-error">⚠️ ${erro}</div>
             </c:if>
             
             <c:if test="${not empty item}">
@@ -33,39 +33,39 @@
                     
                     <div class="detail-body">
                         <div class="detail-row">
-                            <strong>ID:</strong>
-                            <span>${item.id}</span>
+                            <strong>🆔 ID:</strong>
+                            <span>#${item.id}</span>
                         </div>
                         
                         <div class="detail-row">
-                            <strong>Autor/Diretor:</strong>
+                            <strong>👤 Autor/Diretor:</strong>
                             <span>${item.autorDiretor}</span>
                         </div>
                         
                         <div class="detail-row">
-                            <strong>Ano de Lançamento:</strong>
+                            <strong>📅 Ano de Lançamento:</strong>
                             <span>${item.anoLancamento}</span>
                         </div>
                         
                         <div class="detail-row">
-                            <strong>Gênero:</strong>
+                            <strong>🎭 Gênero:</strong>
                             <span>${item.genero}</span>
                         </div>
                         
                         <c:if test="${not empty item.sinopse}">
                             <div class="detail-row full-width">
-                                <strong>Sinopse:</strong>
+                                <strong>📝 Sinopse:</strong>
                                 <p>${item.sinopse}</p>
                             </div>
                         </c:if>
                     </div>
                     
                     <div class="detail-actions">
-                        <a href="${pageContext.request.contextPath}/editar?id=${item.id}" class="btn btn-warning">Editar</a>
+                        <a href="${pageContext.request.contextPath}/editar?id=${item.id}" class="btn btn-warning">✏️ Editar</a>
                         <a href="${pageContext.request.contextPath}/excluir?id=${item.id}" 
                            class="btn btn-danger" 
-                           onclick="return confirm('Tem certeza que deseja excluir este item?')">Excluir</a>
-                        <a href="${pageContext.request.contextPath}/listar" class="btn btn-secondary">Voltar</a>
+                           onclick="return confirm('⚠️ Tem certeza que deseja excluir este item?')">🗑️ Excluir</a>
+                        <a href="${pageContext.request.contextPath}/listar" class="btn btn-secondary">⬅️ Voltar</a>
                     </div>
                 </div>
             </c:if>

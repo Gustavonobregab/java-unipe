@@ -15,26 +15,26 @@
         </header>
         
         <nav class="menu">
-            <a href="${pageContext.request.contextPath}/listar" class="btn btn-primary">Listar Todos os Itens</a>
-            <a href="${pageContext.request.contextPath}/cadastrar" class="btn btn-success">Cadastrar Novo Item</a>
-            <a href="${pageContext.request.contextPath}/buscar" class="btn btn-info">Buscar Itens</a>
+            <a href="${pageContext.request.contextPath}/listar" class="btn btn-primary">📋 Listar Todos os Itens</a>
+            <a href="${pageContext.request.contextPath}/cadastrar" class="btn btn-success">➕ Cadastrar Novo Item</a>
+            <a href="${pageContext.request.contextPath}/buscar" class="btn btn-info">🔍 Buscar Itens</a>
         </nav>
         
         <main class="content">
             <div class="welcome">
-                <h2>Bem-vindo ao Catálogo!</h2>
+                <h2>✨ Bem-vindo ao Catálogo!</h2>
                 <p>Este sistema permite gerenciar um catálogo completo de livros, séries e filmes.</p>
-                <p>Você pode cadastrar, listar, editar, excluir e buscar itens de mídia.</p>
+                <p>Você pode cadastrar, listar, editar, excluir e buscar itens de mídia de forma simples e intuitiva.</p>
             </div>
             
             <div class="features">
                 <div class="feature-card">
                     <h3>📚 Livros</h3>
-                    <p>Cadastre e gerencie sua biblioteca</p>
+                    <p>Cadastre e gerencie sua biblioteca pessoal</p>
                 </div>
                 <div class="feature-card">
                     <h3>🎬 Filmes</h3>
-                    <p>Organize sua coleção de filmes</p>
+                    <p>Organize sua coleção de filmes favoritos</p>
                 </div>
                 <div class="feature-card">
                     <h3>📺 Séries</h3>
