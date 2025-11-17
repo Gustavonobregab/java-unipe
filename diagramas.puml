@@ -1,0 +1,141 @@
+@startuml CasosDeUso
+title Diagrama de Casos de Uso - Catálogo de Mídias
+
+actor Usuario
+
+rectangle Sistema {
+  Usuario --> (Cadastrar Item)
+  Usuario --> (Listar Itens)
+  Usuario --> (Visualizar Detalhes)
+  Usuario --> (Editar Item)
+  Usuario --> (Excluir Item)
+  Usuario --> (Buscar Item)
+  
+  (Buscar Item) .> (Listar Itens) : <<include>>
+  (Visualizar Detalhes) .> (Listar Itens) : <<include>>
+  (Editar Item) .> (Listar Itens) : <<include>>
+  (Excluir Item) .> (Listar Itens) : <<include>>
+}
+
+@enduml
+
+@startuml Classes
+title Diagrama de Classes - Catálogo de Mídias
+
+class ItemMidia {
+  -Integer id
+  -String titulo
+  -String autorDiretor
+  -Integer anoLancamento
+  -String genero
+  -String sinopse
+  -String tipoMidia
+  +ItemMidia()
+  +ItemMidia(...)
+  +getId() : Integer
+  +setId(Integer)
+  +getTitulo() : String
+  +setTitulo(String)
+  +getAutorDiretor() : String
+  +setAutorDiretor(String)
+  +getAnoLancamento() : Integer
+  +setAnoLancamento(Integer)
+  +getGenero() : String
+  +setGenero(String)
+  +getSinopse() : String
+  +setSinopse(String)
+  +getTipoMidia() : String
+  +setTipoMidia(String)
+}
+
+class ItemMidiaDAO {
+  -Connection conn
+  +inserir(ItemMidia) : boolean
+  +atualizar(ItemMidia) : boolean
+  +excluir(Integer) : boolean
+  +buscarPorId(Integer) : ItemMidia
+  +listarTodos() : List<ItemMidia>
+  +buscarPorTituloOuAutor(String) : List<ItemMidia>
+  -mapearResultSet(ResultSet) : ItemMidia
+}
+
+class FabricaDeConexoes {
+  -String DB_HOST
+  -String DB_PORT
+  -String DB_NAME
+  -String DB_USER
+  -String DB_PASSWORD
+  -String DB_TYPE
+  +obterConexao() : Connection
+  +testarConexao() : boolean
+  -getUrl() : String
+  -getDriver() : String
+}
+
+class CadastrarItemServlet {
+  -ItemMidiaDAO dao
+  +doGet(HttpServletRequest, HttpServletResponse)
+  +doPost(HttpServletRequest, HttpServletResponse)
+}
+
+class ListarItensServlet {
+  -ItemMidiaDAO dao
+  +doGet(HttpServletRequest, HttpServletResponse)
+}
+
+class EditarItemServlet {
+  -ItemMidiaDAO dao
+  +doGet(HttpServletRequest, HttpServletResponse)
+  +doPost(HttpServletRequest, HttpServletResponse)
+}
+
+class ExcluirItemServlet {
+  -ItemMidiaDAO dao
+  +doGet(HttpServletRequest, HttpServletResponse)
+}
+
+class BuscarItemServlet {
+  -ItemMidiaDAO dao
+  +doGet(HttpServletRequest, HttpServletResponse)
+}
+
+class DetalhesItemServlet {
+  -ItemMidiaDAO dao
+  +doGet(HttpServletRequest, HttpServletResponse)
+}
+
+ItemMidiaDAO --> ItemMidia : manipula
+ItemMidiaDAO ..> FabricaDeConexoes : usa
+CadastrarItemServlet --> ItemMidiaDAO : usa
+ListarItensServlet --> ItemMidiaDAO : usa
+EditarItemServlet --> ItemMidiaDAO : usa
+ExcluirItemServlet --> ItemMidiaDAO : usa
+BuscarItemServlet --> ItemMidiaDAO : usa
+DetalhesItemServlet --> ItemMidiaDAO : usa
+
+@enduml
+
+@startuml DER
+title Diagrama Entidade-Relacionamento (DER)
+
+entity "item_midia" {
+  * id : INT <<PK>>
+  --
+  * titulo : VARCHAR(255)
+  * autor_diretor : VARCHAR(255)
+  * ano_lancamento : INT
+  * genero : VARCHAR(100)
+  sinopse : TEXT
+  * tipo_midia : VARCHAR(20)
+  data_cadastro : TIMESTAMP
+}
+
+note right of item_midia
+  tipo_midia pode ser:
+  - Livro
+  - Filme
+  - Série
+end note
+
+@enduml
+
